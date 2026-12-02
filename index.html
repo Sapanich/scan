@@ -813,6 +813,13 @@ function formatTimeStr(val) {
         const DEFAULT_SHEET_ID = '1nm1Sg7BrIn6ipgrBDmKJwYuNTQmndKo1i4Bw-fk-XC8';
         const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwpOzHkJ2eIaUPx0M_3lwItgvqm2nF8qCK7PuPXFulu5DZPC4syXS-UGSokKSPZ2STz/exec';
         
+        // ตรวจสอบและแก้ไข URL เก่าใน localStorage หากมีเครื่องหมาย / ตกหล่น
+        let savedGasUrl = localStorage.getItem('smart_scan_gas_url');
+        if (savedGasUrl && savedGasUrl.includes('/macros/sAKfycb')) {
+            savedGasUrl = DEFAULT_GAS_URL;
+            localStorage.setItem('smart_scan_gas_url', DEFAULT_GAS_URL);
+        }
+
         // ข้อมูลจำลอง (ใช้เมื่อยังไม่ได้เชื่อมต่อ Apps Script URL)
         const MOCK_STUDENTS = [
 // ... existing code ... -->
@@ -820,7 +827,7 @@ function formatTimeStr(val) {
         ];
 
         let state = {
-            gasUrl: localStorage.getItem('smart_scan_gas_url') || DEFAULT_GAS_URL,
+            gasUrl: savedGasUrl || DEFAULT_GAS_URL,
             students: [],
             teachers: [],
             logs: JSON.parse(localStorage.getItem('smart_scan_logs') || '[]'),
