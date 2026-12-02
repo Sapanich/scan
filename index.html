@@ -1104,7 +1104,22 @@ function formatTimeStr(val) {
         function updateDashboardUI() {
             document.getElementById('stat-db-students').textContent = `${state.students.length} คน`;
             document.getElementById('stat-db-teachers').textContent = `${state.teachers.length} คน`;
-            renderQuickTestButtons();
+            
+            const quickTestLabel = document.getElementById('quick-test-label');
+            const quickTestButtons = document.getElementById('quick-test-buttons');
+            const quickTestHeader = document.getElementById('quick-test-header');
+            
+            if (state.isConnected) {
+                if (quickTestLabel) quickTestLabel.classList.add('hidden');
+                if (quickTestButtons) quickTestButtons.classList.add('hidden');
+                if (quickTestHeader) quickTestHeader.classList.remove('mb-2.5');
+            } else {
+                if (quickTestLabel) quickTestLabel.classList.remove('hidden');
+                if (quickTestButtons) quickTestButtons.classList.remove('hidden');
+                if (quickTestHeader) quickTestHeader.classList.add('mb-2.5');
+                renderQuickTestButtons();
+            }
+
             renderRecentScans();
             if (state.activeTab === 'report') renderReportTable();
         }
