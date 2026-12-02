@@ -797,7 +797,7 @@ function formatTimeStr(val) {
         ];
 
         let state = {
-            gasUrl: localStorage.getItem('smart_scan_gas_url') || '',
+            gasUrl: localStorage.getItem('smart_scan_gas_url') || 'https://script.google.com/macros/s/AKfycbwpOzHkJ2eIaUPx0M_3lwItgvqm2nF8qCK7PuPXFulu5DZPC4syXS-UGSokKSPZ2STz/exec',
             students: [],
             teachers: [],
             logs: JSON.parse(localStorage.getItem('smart_scan_logs') || '[]'),
