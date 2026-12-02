@@ -36,7 +36,7 @@
     </script>
     <style>
         html {
-            font-size: 16px; /* ค่าเริ่มต้นขนาดกลาง (ปรับเปลี่ยนอัตโนมัติตามปุ่ม เล็ก/กลาง/ใหญ่) */
+            font-size: 16px;
             transition: font-size 0.2s ease;
         }
         body {
@@ -46,7 +46,6 @@
         h1, h2, h3, h4, .font-display {
             font-family: 'Prompt', sans-serif;
         }
-        /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
             height: 8px;
@@ -61,7 +60,6 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #94a3b8;
         }
-        /* Scanner Pulse Animation */
         @keyframes scanGlow {
             0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.3); }
             50% { box-shadow: 0 0 0 10px rgba(37, 99, 235, 0); }
@@ -101,7 +99,7 @@
                 <!-- Right: Font Size Control, Sound, Connection Status & Settings -->
                 <div class="flex flex-wrap items-center gap-2.5">
                     
-                    <!-- Font Size Switcher (เล็ก / กลาง / ใหญ่) -->
+                    <!-- Font Size Switcher -->
                     <div class="flex items-center bg-slate-800 border border-slate-700 rounded-xl p-1" title="ปรับขนาดตัวอักษรทั้งหน้าเว็บ">
                         <span class="text-xs text-slate-400 px-2 hidden xl:inline font-display">ขนาดอักษร:</span>
                         <button type="button" id="font-btn-small" onclick="setFontSize('small')" 
@@ -119,7 +117,7 @@
                     </div>
 
                     <!-- Sound Toggle -->
-                    <button id="btn-sound-toggle" onclick="toggleSound()" title="เปิด/ปิดเสียงแจ้งเตือน"
+                    <button type="button" id="btn-sound-toggle" onclick="toggleSound()" title="เปิด/ปิดเสียงแจ้งเตือน"
                         class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-400 border border-slate-700 transition">
                         <i id="icon-sound" class="fa-solid fa-volume-high"></i>
                     </button>
@@ -132,7 +130,7 @@
                     </div>
 
                     <!-- Settings & Apps Script Guide Button -->
-                    <button onclick="openSettingsModal()" 
+                    <button type="button" onclick="openSettingsModal()" 
                         class="flex items-center space-x-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs md:text-sm font-display font-medium shadow-sm transition">
                         <i class="fa-solid fa-gear"></i>
                         <span class="hidden sm:inline">ตั้งค่า & ฐานข้อมูล</span>
@@ -145,12 +143,12 @@
         <!-- Navigation Tabs -->
         <div class="bg-slate-800/90 border-t border-slate-700/70">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex space-x-2">
-                <button id="tab-scan" onclick="switchTab('scan')" 
+                <button type="button" id="tab-scan" onclick="switchTab('scan')" 
                     class="flex items-center space-x-2 px-5 py-3 text-sm font-display font-medium border-b-2 border-blue-500 text-white bg-slate-900/50 transition">
                     <i class="fa-solid fa-barcode text-blue-400"></i>
                     <span>หน้าสแกนบัตร (Scan Station)</span>
                 </button>
-                <button id="tab-report" onclick="switchTab('report')" 
+                <button type="button" id="tab-report" onclick="switchTab('report')" 
                     class="flex items-center space-x-2 px-5 py-3 text-sm font-display font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800 transition">
                     <i class="fa-solid fa-chart-column text-emerald-400"></i>
                     <span>รายงานการสแกน (Reports)</span>
@@ -168,13 +166,10 @@
         <!-- ==================== VIEW 1: SCAN STATION ==================== -->
         <section id="view-scan" class="space-y-6">
             
-            <!-- TOP ROW: 2-Column Split (Left: Scanner Input | Right: Scan Result Display) -->
             <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
                 
-                <!-- LEFT COLUMN: Prominent Date/Time & Scanner Input Box (5 cols on md/lg) -->
+                <!-- LEFT COLUMN -->
                 <div class="md:col-span-5 flex flex-col">
-                    
-                    <!-- Scanner Input Card -->
                     <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex-grow flex flex-col justify-between">
                         <div>
                             <!-- Prominent Date (พ.ศ.) & Live Digital Clock Box -->
@@ -205,8 +200,7 @@
                                     <h2 class="text-lg font-bold text-slate-800">จุดรับค่าสแกนบัตร</h2>
                                 </div>
                                 
-                                <!-- Auto-Focus Toggle -->
-                                <button id="btn-autofocus" onclick="toggleAutoFocus()" 
+                                <button type="button" id="btn-autofocus" onclick="toggleAutoFocus()" 
                                     class="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition">
                                     <i id="icon-autofocus" class="fa-solid fa-lock"></i>
                                     <span id="text-autofocus">Auto-Focus: เปิด</span>
@@ -236,25 +230,22 @@
                             </form>
                         </div>
 
-                        <!-- Quick Test Buttons (For easy testing on PC) -->
+                        <!-- Quick Test Buttons -->
                         <div class="mt-6 pt-4 border-t border-slate-100">
                             <div id="quick-test-header" class="flex items-center justify-between mb-2.5">
                                 <span id="quick-test-label" class="text-xs font-semibold text-slate-400 uppercase tracking-wider">
                                     <i class="fa-solid fa-flask mr-1"></i> ทดสอบสแกนด่วน (คลิกเพื่อจำลอง)
                                 </span>
-                                <button onclick="syncDatabase(true)" class="text-xs text-blue-600 hover:underline flex items-center font-medium ml-auto">
+                                <button type="button" onclick="syncDatabase(true)" class="text-xs text-blue-600 hover:underline flex items-center font-medium ml-auto">
                                     <i id="sync-icon" class="fa-solid fa-rotate mr-1"></i> อัปเดตฐานข้อมูล
                                 </button>
                             </div>
-                            <div id="quick-test-buttons" class="flex flex-wrap gap-2">
-                                <!-- Generated by JS -->
-                            </div>
+                            <div id="quick-test-buttons" class="flex flex-wrap gap-2"></div>
                         </div>
                     </div>
-
                 </div>
 
-                <!-- RIGHT COLUMN: Result Display & Auto-Save Status Card (7 cols on md/lg) -->
+                <!-- RIGHT COLUMN -->
                 <div class="md:col-span-7 flex flex-col">
                     <div id="result-card-container" class="bg-white rounded-2xl shadow-sm border border-slate-200 min-h-[460px] flex-grow flex flex-col justify-between overflow-hidden relative">
                         
@@ -279,9 +270,8 @@
                             </div>
                         </div>
 
-                        <!-- Active Scan Result State (Hidden initially) -->
+                        <!-- Active Scan Result State -->
                         <div id="result-active" class="hidden flex-grow flex flex-col animate-result">
-                            <!-- Top Banner Status -->
                             <div id="result-banner" class="px-8 py-5 bg-emerald-600 text-white flex items-center justify-between">
                                 <div class="flex items-center space-x-3">
                                     <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-xl">
@@ -298,10 +288,8 @@
                                 </div>
                             </div>
 
-                            <!-- Profile Content -->
                             <div class="p-8 flex-grow flex flex-col justify-center">
                                 <div class="flex flex-col sm:flex-row items-center sm:items-start gap-8">
-                                    <!-- Avatar / Photo Placeholder -->
                                     <div id="result-avatar-box" class="w-36 h-44 rounded-2xl bg-gradient-to-b from-blue-50 to-slate-100 border-2 border-blue-200 flex flex-col items-center justify-center shrink-0 shadow-inner relative overflow-hidden">
                                         <i id="result-avatar-icon" class="fa-solid fa-user-graduate text-6xl text-blue-600 mb-2"></i>
                                         <span id="result-avatar-label" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-600 text-white">
@@ -309,7 +297,6 @@
                                         </span>
                                     </div>
 
-                                    <!-- Person Details -->
                                     <div class="flex-grow text-center sm:text-left space-y-4 w-full">
                                         <div>
                                             <span id="result-role-badge" class="inline-flex items-center px-3.5 py-1 rounded-full text-sm font-display font-semibold bg-blue-100 text-blue-800 mb-2">
@@ -320,7 +307,6 @@
                                             </h2>
                                         </div>
 
-                                        <!-- Metadata Grid -->
                                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                                             <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
                                                 <div id="result-field1-label" class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">
@@ -344,7 +330,6 @@
                                 </div>
                             </div>
 
-                            <!-- Footer Info -->
                             <div class="px-8 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
                                 <span id="result-date-display">วันที่: -</span>
                                 <span class="text-emerald-600 font-medium flex items-center">
@@ -353,7 +338,7 @@
                             </div>
                         </div>
 
-                        <!-- Error / Not Found State (Hidden initially) -->
+                        <!-- Error / Not Found State -->
                         <div id="result-error" class="hidden flex-grow flex flex-col animate-result">
                             <div class="px-8 py-5 bg-rose-600 text-white flex items-center justify-between">
                                 <div class="flex items-center space-x-3">
@@ -405,7 +390,7 @@
                         <span id="today-total-mini" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-blue-100 text-blue-800 border border-blue-200">
                             ยอดสแกนวันนี้: 0 รายการ
                         </span>
-                        <button onclick="switchTab('report')" class="text-xs font-display font-medium text-blue-600 hover:text-blue-800 hover:underline flex items-center">
+                        <button type="button" onclick="switchTab('report')" class="text-xs font-display font-medium text-blue-600 hover:text-blue-800 hover:underline flex items-center">
                             <span>ดูรายงานทั้งหมด</span>
                             <i class="fa-solid fa-chevron-right ml-1 text-[0.65rem]"></i>
                         </button>
@@ -442,7 +427,6 @@
             
             <!-- Summary Cards -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- Total Scans -->
                 <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex items-center justify-between">
                     <div>
                         <p class="text-sm font-medium text-slate-500 mb-1">ยอดสแกนทั้งหมด (ตามตัวกรอง)</p>
@@ -454,7 +438,6 @@
                     </div>
                 </div>
 
-                <!-- Student Scans -->
                 <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex items-center justify-between">
                     <div>
                         <p class="text-sm font-medium text-slate-500 mb-1">นักศึกษา</p>
@@ -466,7 +449,6 @@
                     </div>
                 </div>
 
-                <!-- Teacher/Staff Scans -->
                 <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex items-center justify-between">
                     <div>
                         <p class="text-sm font-medium text-slate-500 mb-1">ครู และบุคลากร</p>
@@ -483,7 +465,6 @@
             <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-end">
                     
-                    <!-- Date Picker -->
                     <div class="lg:col-span-3">
                         <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
                             <i class="fa-regular fa-calendar mr-1"></i> เลือกวันที่
@@ -492,7 +473,6 @@
                             class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium focus:outline-none focus:border-blue-500 focus:bg-white">
                     </div>
 
-                    <!-- Role Filter -->
                     <div class="lg:col-span-3">
                         <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
                             <i class="fa-solid fa-filter mr-1"></i> ประเภทฐานข้อมูล
@@ -505,7 +485,6 @@
                         </select>
                     </div>
 
-                    <!-- Search Input -->
                     <div class="lg:col-span-4">
                         <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
                             <i class="fa-solid fa-magnifying-glass mr-1"></i> ค้นหารหัส / ชื่อ - นามสกุล
@@ -514,9 +493,8 @@
                             class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-blue-500 focus:bg-white">
                     </div>
 
-                    <!-- Export CSV Button -->
                     <div class="lg:col-span-2 flex gap-2">
-                        <button onclick="exportToCSV()" 
+                        <button type="button" onclick="exportToCSV()" 
                             class="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-display font-medium text-sm rounded-xl shadow-sm transition flex items-center justify-center space-x-2">
                             <i class="fa-solid fa-file-csv text-base"></i>
                             <span>Export CSV</span>
@@ -531,11 +509,11 @@
                 <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
                     <h3 class="font-bold text-slate-800">ตารางประวัติการสแกนบัตร</h3>
                     <div class="flex items-center space-x-3">
-                        <button onclick="showAllDates()" class="text-xs text-blue-600 hover:underline font-medium">
+                        <button type="button" onclick="showAllDates()" class="text-xs text-blue-600 hover:underline font-medium">
                             แสดงทุกวันทั้งหมด
                         </button>
                         <span class="text-slate-300">|</span>
-                        <button onclick="setTodayFilter()" class="text-xs text-slate-600 hover:underline font-medium">
+                        <button type="button" onclick="setTodayFilter()" class="text-xs text-slate-600 hover:underline font-medium">
                             กลับไปวันนี้
                         </button>
                     </div>
@@ -554,9 +532,7 @@
                                 <th class="py-3.5 px-6 font-semibold">ข้อมูลเพิ่มเติม (ชั้น-เลขที่ / ตำแหน่ง)</th>
                             </tr>
                         </thead>
-                        <tbody id="report-table-body" class="divide-y divide-slate-100 text-sm">
-                            <!-- Populated by JS -->
-                        </tbody>
+                        <tbody id="report-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
                     </table>
                 </div>
             </div>
@@ -588,7 +564,7 @@
                     <i class="fa-solid fa-database text-blue-400 text-lg"></i>
                     <h3 class="font-display font-bold text-lg">ตั้งค่าการเชื่อมต่อ Google Sheets & คู่มือติดตั้ง</h3>
                 </div>
-                <button onclick="closeSettingsModal()" class="text-slate-400 hover:text-white p-1.5 rounded-lg transition">
+                <button type="button" onclick="closeSettingsModal()" class="text-slate-400 hover:text-white p-1.5 rounded-lg transition">
                     <i class="fa-solid fa-xmark text-xl"></i>
                 </button>
             </div>
@@ -608,7 +584,7 @@
                         <input type="url" id="input-gas-url" 
                             placeholder="https://script.google.com/macros/s/AKfycb.../exec"
                             class="flex-grow px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-mono focus:outline-none focus:border-blue-500">
-                        <button onclick="saveGasUrl()" 
+                        <button type="button" onclick="saveGasUrl()" 
                             class="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-display font-medium rounded-xl transition shrink-0">
                             บันทึกและเชื่อมต่อ
                         </button>
@@ -621,7 +597,6 @@
                         2. โครงสร้างฐานข้อมูลใน Google Sheet (ID: <span class="font-mono text-blue-600">1nm1Sg7BrIn6ipgrBDmKJwYuNTQmndKo1i4Bw-fk-XC8</span>)
                     </h4>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <!-- Sheet 1: student -->
                         <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
                             <div class="font-bold text-blue-700 mb-1 flex items-center">
                                 <i class="fa-solid fa-table mr-1.5"></i> ชีต: student
@@ -635,7 +610,6 @@
                             </ul>
                         </div>
 
-                        <!-- Sheet 2: teacher -->
                         <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
                             <div class="font-bold text-purple-700 mb-1 flex items-center">
                                 <i class="fa-solid fa-table mr-1.5"></i> ชีต: teacher
@@ -648,7 +622,6 @@
                             </ul>
                         </div>
 
-                        <!-- Sheet 3: scan_logs (Auto-created) -->
                         <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/50">
                             <div class="font-bold text-emerald-700 mb-1 flex items-center">
                                 <i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i> ชีต: scan_logs
@@ -673,7 +646,7 @@
                         <h4 class="font-display font-bold text-slate-800 text-base">
                             3. โค้ด Google Apps Script (คัดลอกไปวางใน Extensions > Apps Script)
                         </h4>
-                        <button onclick="copyAppsScriptCode()" 
+                        <button type="button" onclick="copyAppsScriptCode()" 
                             class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white text-xs font-medium rounded-lg flex items-center space-x-1.5 transition">
                             <i class="fa-regular fa-copy"></i>
                             <span>คัดลอกโค้ด</span>
@@ -798,7 +771,7 @@ function formatTimeStr(val) {
 
             <!-- Modal Footer -->
             <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end">
-                <button onclick="closeSettingsModal()" class="px-5 py-2 bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium rounded-xl transition">
+                <button type="button" onclick="closeSettingsModal()" class="px-5 py-2 bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium rounded-xl transition">
                     ปิดหน้าต่าง
                 </button>
             </div>
@@ -812,9 +785,14 @@ function formatTimeStr(val) {
         // ==========================================
         const DEFAULT_SHEET_ID = '1nm1Sg7BrIn6ipgrBDmKJwYuNTQmndKo1i4Bw-fk-XC8';
         
-        // ข้อมูลจำลอง (ใช้เมื่อยังไม่ได้เชื่อมต่อ Apps Script URL)
         const MOCK_STUDENTS = [
-// ... existing code ... -->
+            { id: '6601001', name: 'นายสมชาย ใจดี', grade: 'ปวช.1/1', number: '1' },
+            { id: '6601002', name: 'นางสาวสมหญิง รักเรียน', grade: 'ปวช.1/1', number: '2' },
+            { id: '6602015', name: 'นายธนากร ขยันยิ่ง', grade: 'ปวส.2/1', number: '15' }
+        ];
+
+        const MOCK_TEACHERS = [
+            { id: 'T001', name: 'อ.กิตติศักดิ์ สอนดี', position: 'ครูชำนาญการพิเศษ' },
             { id: 'S001', name: 'นายวิชัย ดูแลระบบ', position: 'เจ้าหน้าที่เทคโนโลยีสารสนเทศ' }
         ];
 
@@ -826,13 +804,191 @@ function formatTimeStr(val) {
             autoFocus: true,
             soundEnabled: true,
             isConnected: false,
-            fontSize: localStorage.getItem('smart_scan_font_size') || 'medium'
+            fontSize: localStorage.getItem('smart_scan_font_size') || 'medium',
+            activeTab: 'scan'
         };
+
+        let resetDisplayTimeout = null;
 
         // ==========================================
         // 2. INITIALIZATION, FONT SIZE & LIVE CLOCK
         // ==========================================
-// ... existing code ... -->
+        document.addEventListener('DOMContentLoaded', () => {
+            setFontSize(state.fontSize);
+            updateClock();
+            setInterval(updateClock, 1000);
+            
+            setTodayFilter();
+            syncDatabase(false);
+            setupAutoFocusGuard();
+        });
+
+        function setFontSize(size) {
+            state.fontSize = size;
+            localStorage.setItem('smart_scan_font_size', size);
+            
+            const htmlEl = document.documentElement;
+            if (size === 'small') htmlEl.style.fontSize = '14px';
+            else if (size === 'large') htmlEl.style.fontSize = '18px';
+            else htmlEl.style.fontSize = '16px';
+
+            ['small', 'medium', 'large'].forEach(s => {
+                const btn = document.getElementById(`font-btn-${s}`);
+                if (!btn) return;
+                if (s === size) {
+                    btn.className = 'px-2.5 py-1 rounded-lg text-xs font-display font-semibold bg-blue-600 text-white shadow-sm transition';
+                } else {
+                    btn.className = 'px-2.5 py-1 rounded-lg text-xs font-display font-medium text-slate-300 hover:text-white transition';
+                }
+            });
+        }
+
+        function updateClock() {
+            const now = new Date();
+            const thaiDays = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'];
+            const thaiMonths = [
+                'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
+                'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'
+            ];
+
+            const dayName = thaiDays[now.getDay()];
+            const day = now.getDate();
+            const month = thaiMonths[now.getMonth()];
+            const yearBE = now.getFullYear() + 543;
+
+            const timeStr = now.toTimeString().split(' ')[0];
+
+            const dateEl = document.getElementById('live-date-be');
+            const timeEl = document.getElementById('live-time-prominent');
+            if (dateEl) dateEl.textContent = `วัน${dayName}ที่ ${day} ${month} พ.ศ. ${yearBE}`;
+            if (timeEl) timeEl.textContent = timeStr;
+        }
+
+        function getTodayISO() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const d = String(now.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        // ==========================================
+        // 3. AUDIO FEEDBACK (WEB AUDIO API)
+        // ==========================================
+        function toggleSound() {
+            state.soundEnabled = !state.soundEnabled;
+            const btn = document.getElementById('btn-sound-toggle');
+            const icon = document.getElementById('icon-sound');
+            
+            if (state.soundEnabled) {
+                btn.className = 'p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-400 border border-slate-700 transition';
+                icon.className = 'fa-solid fa-volume-high';
+                showToast('เปิดเสียงแจ้งเตือนแล้ว', 'info');
+            } else {
+                btn.className = 'p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 border border-slate-700 transition';
+                icon.className = 'fa-solid fa-volume-xmark';
+                showToast('ปิดเสียงแจ้งเตือนแล้ว', 'info');
+            }
+        }
+
+        function playBeep(type = 'success') {
+            if (!state.soundEnabled) return;
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                const ctx = new AudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                if (type === 'success') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(880, ctx.currentTime);
+                    osc.frequency.setValueAtTime(1174.66, ctx.currentTime + 0.08);
+                    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+                    osc.start(ctx.currentTime);
+                    osc.stop(ctx.currentTime + 0.25);
+                } else {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, ctx.currentTime);
+                    osc.frequency.setValueAtTime(160, ctx.currentTime + 0.15);
+                    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+                    osc.start(ctx.currentTime);
+                    osc.stop(ctx.currentTime + 0.35);
+                }
+            } catch (e) {
+                // Ignore audio block errors
+            }
+        }
+
+        // ==========================================
+        // 4. AUTO-FOCUS & MODAL CONTROLS
+        // ==========================================
+        function isSettingsModalOpen() {
+            const modal = document.getElementById('settings-modal');
+            return modal && !modal.classList.contains('hidden');
+        }
+
+        function toggleAutoFocus() {
+            state.autoFocus = !state.autoFocus;
+            const btn = document.getElementById('btn-autofocus');
+            const icon = document.getElementById('icon-autofocus');
+            const text = document.getElementById('text-autofocus');
+
+            if (state.autoFocus) {
+                btn.className = 'flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition';
+                icon.className = 'fa-solid fa-lock';
+                text.textContent = 'Auto-Focus: เปิด';
+                if (!isSettingsModalOpen() && state.activeTab === 'scan') {
+                    document.getElementById('scan-input').focus();
+                }
+            } else {
+                btn.className = 'flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-600 border border-slate-300 hover:bg-slate-200 transition';
+                icon.className = 'fa-solid fa-lock-open';
+                text.textContent = 'Auto-Focus: ปิด';
+            }
+        }
+
+        function setupAutoFocusGuard() {
+            const scanInput = document.getElementById('scan-input');
+            document.addEventListener('click', (e) => {
+                if (!state.autoFocus) return;
+                if (state.activeTab !== 'scan') return;
+                if (isSettingsModalOpen()) return;
+                
+                const tag = e.target.tagName.toLowerCase();
+                if (['input', 'select', 'textarea', 'button', 'a'].includes(tag) || e.target.closest('button')) {
+                    return;
+                }
+                scanInput.focus();
+            });
+        }
+
+        function openSettingsModal() {
+            const modal = document.getElementById('settings-modal');
+            const input = document.getElementById('input-gas-url');
+            if (input) input.value = state.gasUrl || '';
+            if (modal) {
+                modal.classList.remove('hidden');
+                setTimeout(() => {
+                    if (input) input.focus();
+                }, 80);
+            }
+        }
+
+        function closeSettingsModal() {
+            const modal = document.getElementById('settings-modal');
+            if (modal) modal.classList.add('hidden');
+            if (state.autoFocus && state.activeTab === 'scan') {
+                setTimeout(() => {
+                    const scanInput = document.getElementById('scan-input');
+                    if (scanInput) scanInput.focus();
+                }, 80);
+            }
+        }
+
         function saveGasUrl() {
             const url = document.getElementById('input-gas-url').value.trim();
             state.gasUrl = url;
@@ -842,4 +998,419 @@ function formatTimeStr(val) {
         }
 
         function copyAppsScriptCode() {
-// ... existing code ... -->
+            const codeText = document.getElementById('apps-script-code').innerText;
+            navigator.clipboard.writeText(codeText).then(() => {
+                showToast('คัดลอกโค้ด Google Apps Script เรียบร้อยแล้ว', 'success');
+            }).catch(() => {
+                showToast('ไม่สามารถคัดลอกอัตโนมัติได้ กรุณากด Ctrl+C', 'error');
+            });
+        }
+
+        // ==========================================
+        // 5. TAB NAVIGATION
+        // ==========================================
+        function switchTab(tabName) {
+            state.activeTab = tabName;
+            const viewScan = document.getElementById('view-scan');
+            const viewReport = document.getElementById('view-report');
+            const tabScan = document.getElementById('tab-scan');
+            const tabReport = document.getElementById('tab-report');
+
+            if (tabName === 'scan') {
+                viewScan.classList.remove('hidden');
+                viewReport.classList.add('hidden');
+                tabScan.className = 'flex items-center space-x-2 px-5 py-3 text-sm font-display font-medium border-b-2 border-blue-500 text-white bg-slate-900/50 transition';
+                tabReport.className = 'flex items-center space-x-2 px-5 py-3 text-sm font-display font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800 transition';
+                if (state.autoFocus && !isSettingsModalOpen()) {
+                    document.getElementById('scan-input').focus();
+                }
+            } else {
+                viewScan.classList.add('hidden');
+                viewReport.classList.remove('hidden');
+                tabReport.className = 'flex items-center space-x-2 px-5 py-3 text-sm font-display font-medium border-b-2 border-emerald-500 text-white bg-slate-900/50 transition';
+                tabScan.className = 'flex items-center space-x-2 px-5 py-3 text-sm font-display font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800 transition';
+                renderReportTable();
+            }
+        }
+
+        // ==========================================
+        // 6. DATABASE SYNC (GOOGLE SHEETS / DEMO)
+        // ==========================================
+        async function syncDatabase(notify = false) {
+            const syncIcon = document.getElementById('sync-icon');
+            if (syncIcon) syncIcon.classList.add('fa-spin');
+
+            if (!state.gasUrl) {
+                state.students = [...MOCK_STUDENTS];
+                state.teachers = [...MOCK_TEACHERS];
+                state.isConnected = false;
+                updateConnectionBadge(false);
+                updateDashboardUI();
+                if (syncIcon) syncIcon.classList.remove('fa-spin');
+                if (notify) showToast('กำลังใช้งานโหมดทดสอบ (Demo Data)', 'info');
+                return;
+            }
+
+            try {
+                const res = await fetch(state.gasUrl);
+                const data = await res.json();
+                if (data.status === 'success') {
+                    state.students = data.students || [];
+                    state.teachers = data.teachers || [];
+                    if (Array.isArray(data.logs)) {
+                        state.logs = data.logs;
+                        localStorage.setItem('smart_scan_logs', JSON.stringify(state.logs));
+                    }
+                    state.isConnected = true;
+                    updateConnectionBadge(true);
+                    updateDashboardUI();
+                    if (notify) showToast(`เชื่อมต่อสำเร็จ: นักศึกษา ${state.students.length} คน, บุคลากร ${state.teachers.length} คน`, 'success');
+                } else {
+                    throw new Error('Invalid response');
+                }
+            } catch (err) {
+                console.error(err);
+                state.isConnected = false;
+                if (state.students.length === 0) state.students = [...MOCK_STUDENTS];
+                if (state.teachers.length === 0) state.teachers = [...MOCK_TEACHERS];
+                updateConnectionBadge(false, true);
+                updateDashboardUI();
+                if (notify) showToast('ไม่สามารถเชื่อมต่อ Google Sheets ได้ ตรวจสอบ URL อีกครั้ง', 'error');
+            } finally {
+                if (syncIcon) syncIcon.classList.remove('fa-spin');
+            }
+        }
+
+        function updateConnectionBadge(connected, isError = false) {
+            const badge = document.getElementById('connection-badge');
+            const dot = document.getElementById('status-dot');
+            const text = document.getElementById('status-text');
+
+            if (connected) {
+                badge.className = 'cursor-pointer flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/25 transition text-xs md:text-sm font-medium';
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
+                text.textContent = 'เชื่อมต่อ Google Sheets แล้ว';
+            } else if (isError) {
+                badge.className = 'cursor-pointer flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 hover:bg-rose-500/25 transition text-xs md:text-sm font-medium';
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-rose-400 animate-ping';
+                text.textContent = 'การเชื่อมต่อขัดข้อง (Demo)';
+            } else {
+                badge.className = 'cursor-pointer flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 hover:bg-amber-500/25 transition text-xs md:text-sm font-medium';
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse';
+                text.textContent = 'โหมดทดสอบ (Demo)';
+            }
+        }
+
+        function updateDashboardUI() {
+            document.getElementById('stat-db-students').textContent = `${state.students.length} คน`;
+            document.getElementById('stat-db-teachers').textContent = `${state.teachers.length} คน`;
+            renderQuickTestButtons();
+            renderRecentScans();
+            if (state.activeTab === 'report') renderReportTable();
+        }
+
+        function renderQuickTestButtons() {
+            const container = document.getElementById('quick-test-buttons');
+            if (!container) return;
+            const samples = [
+                ...state.students.slice(0, 2).map(s => ({ id: s.id, label: `${s.id} (${s.name.split(' ')[0]})`, role: 'student' })),
+                ...state.teachers.slice(0, 2).map(t => ({ id: t.id, label: `${t.id} (${t.name.split(' ')[0]})`, role: 'teacher' }))
+            ];
+
+            container.innerHTML = samples.map(item => `
+                <button type="button" onclick="processScan('${item.id}')"
+                    class="px-2.5 py-1 rounded-lg text-xs font-medium border transition ${
+                        item.role === 'student' 
+                        ? 'bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100' 
+                        : 'bg-purple-50 text-purple-700 border-purple-200 hover:bg-purple-100'
+                    }">
+                    ${item.label}
+                </button>
+            `).join('');
+        }
+
+        // ==========================================
+        // 7. SCAN PROCESSING & DISPLAY
+        // ==========================================
+        function handleScanSubmit(event) {
+            event.preventDefault();
+            const input = document.getElementById('scan-input');
+            const code = input.value.trim();
+            if (!code) return;
+            input.value = '';
+            processScan(code);
+        }
+
+        function processScan(rawCode) {
+            const code = String(rawCode).trim();
+            const now = new Date();
+            const dateStr = getTodayISO();
+            const timeStr = now.toTimeString().split(' ')[0];
+            const dateDisplay = document.getElementById('live-date-be').textContent;
+
+            // Search in students first, then teachers (case-insensitive)
+            const student = state.students.find(s => s.id.toLowerCase() === code.toLowerCase());
+            const teacher = !student ? state.teachers.find(t => t.id.toLowerCase() === code.toLowerCase()) : null;
+
+            const standbyEl = document.getElementById('result-standby');
+            const activeEl = document.getElementById('result-active');
+            const errorEl = document.getElementById('result-error');
+
+            if (resetDisplayTimeout) clearTimeout(resetDisplayTimeout);
+
+            if (student || teacher) {
+                playBeep('success');
+                const isStudent = Boolean(student);
+                const person = isStudent ? student : teacher;
+                const role = isStudent ? 'student' : 'teacher';
+                const detail = isStudent 
+                    ? `${person.grade || '-'}${person.number ? ' • เลขที่ ' + person.number : ''}`
+                    : (person.position || 'บุคลากร');
+
+                // Update Active Result Card
+                standbyEl.classList.add('hidden');
+                errorEl.classList.add('hidden');
+                activeEl.classList.remove('hidden');
+
+                // Re-trigger animation
+                activeEl.classList.remove('animate-result');
+                void activeEl.offsetWidth;
+                activeEl.classList.add('animate-result');
+
+                document.getElementById('result-scan-time').textContent = timeStr;
+                document.getElementById('result-fullname').textContent = person.name;
+                document.getElementById('result-field1-value').textContent = person.id;
+                document.getElementById('result-field2-label').textContent = isStudent ? 'ระดับชั้น / เลขที่' : 'ตำแหน่ง';
+                document.getElementById('result-field2-value').textContent = detail;
+                document.getElementById('result-date-display').textContent = `วันที่: ${dateDisplay}`;
+
+                const avatarBox = document.getElementById('result-avatar-box');
+                const avatarIcon = document.getElementById('result-avatar-icon');
+                const avatarLabel = document.getElementById('result-avatar-label');
+                const roleBadge = document.getElementById('result-role-badge');
+
+                if (isStudent) {
+                    avatarBox.className = 'w-36 h-44 rounded-2xl bg-gradient-to-b from-blue-50 to-slate-100 border-2 border-blue-200 flex flex-col items-center justify-center shrink-0 shadow-inner relative overflow-hidden';
+                    avatarIcon.className = 'fa-solid fa-user-graduate text-6xl text-blue-600 mb-2';
+                    avatarLabel.className = 'text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-600 text-white';
+                    avatarLabel.textContent = 'STUDENT';
+                    roleBadge.className = 'inline-flex items-center px-3.5 py-1 rounded-full text-sm font-display font-semibold bg-blue-100 text-blue-800 mb-2';
+                    roleBadge.innerHTML = '<i class="fa-solid fa-graduation-cap mr-2"></i> นักศึกษา';
+                } else {
+                    avatarBox.className = 'w-36 h-44 rounded-2xl bg-gradient-to-b from-purple-50 to-slate-100 border-2 border-purple-200 flex flex-col items-center justify-center shrink-0 shadow-inner relative overflow-hidden';
+                    avatarIcon.className = 'fa-solid fa-chalkboard-user text-6xl text-purple-600 mb-2';
+                    avatarLabel.className = 'text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-purple-600 text-white';
+                    avatarLabel.textContent = 'STAFF';
+                    roleBadge.className = 'inline-flex items-center px-3.5 py-1 rounded-full text-sm font-display font-semibold bg-purple-100 text-purple-800 mb-2';
+                    roleBadge.innerHTML = '<i class="fa-solid fa-user-tie mr-2"></i> ครู / บุคลากร';
+                }
+
+                const logEntry = {
+                    timestamp: now.toISOString(),
+                    date: dateStr,
+                    time: timeStr,
+                    role: role,
+                    id: person.id,
+                    name: person.name,
+                    detail: detail
+                };
+
+                state.logs.unshift(logEntry);
+                localStorage.setItem('smart_scan_logs', JSON.stringify(state.logs));
+                renderRecentScans();
+                sendLogToGoogleSheets(logEntry);
+
+            } else {
+                playBeep('error');
+                standbyEl.classList.add('hidden');
+                activeEl.classList.add('hidden');
+                errorEl.classList.remove('hidden');
+
+                errorEl.classList.remove('animate-result');
+                void errorEl.offsetWidth;
+                errorEl.classList.add('animate-result');
+
+                document.getElementById('error-scan-time').textContent = timeStr;
+                document.getElementById('error-code-display').textContent = code;
+            }
+
+            if (state.autoFocus && !isSettingsModalOpen()) {
+                document.getElementById('scan-input').focus();
+            }
+        }
+
+        async function sendLogToGoogleSheets(logEntry) {
+            if (!state.gasUrl) return;
+            try {
+                await fetch(state.gasUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(logEntry)
+                });
+            } catch (err) {
+                console.error('Failed to post scan log:', err);
+                showToast('บันทึกในเครื่องแล้ว แต่ส่งขึ้น Google Sheets ไม่สำเร็จ', 'error');
+            }
+        }
+
+        // ==========================================
+        // 8. TABLES & REPORTS
+        // ==========================================
+        function renderRecentScans() {
+            const tbody = document.getElementById('recent-scans-tbody');
+            const today = getTodayISO();
+            const todayLogs = state.logs.filter(l => l.date === today);
+
+            document.getElementById('today-total-mini').textContent = `ยอดสแกนวันนี้: ${todayLogs.length} รายการ`;
+
+            const recent = state.logs.slice(0, 10);
+            if (recent.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400">ยังไม่มีรายการสแกนในระบบ</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = recent.map(item => `
+                <tr class="hover:bg-slate-50 transition">
+                    <td class="py-3 px-6 font-display font-semibold text-slate-700">${item.time}</td>
+                    <td class="py-3 px-4">
+                        ${item.role === 'student' 
+                            ? '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">นักศึกษา</span>'
+                            : '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800">ครู/บุคลากร</span>'
+                        }
+                    </td>
+                    <td class="py-3 px-4 font-mono font-semibold text-slate-800">${item.id}</td>
+                    <td class="py-3 px-4 font-medium text-slate-900">${item.name}</td>
+                    <td class="py-3 px-4 text-slate-600">${item.detail}</td>
+                    <td class="py-3 px-6 text-right">
+                        <span class="inline-flex items-center text-xs font-semibold text-emerald-600">
+                            <i class="fa-solid fa-circle-check mr-1"></i> สำเร็จ
+                        </span>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function setTodayFilter() {
+            const dateInput = document.getElementById('filter-date');
+            if (dateInput) dateInput.value = getTodayISO();
+            renderReportTable();
+        }
+
+        function showAllDates() {
+            const dateInput = document.getElementById('filter-date');
+            if (dateInput) dateInput.value = '';
+            renderReportTable();
+        }
+
+        function getFilteredLogs() {
+            const dateVal = document.getElementById('filter-date').value;
+            const roleVal = document.getElementById('filter-role').value;
+            const searchVal = document.getElementById('filter-search').value.trim().toLowerCase();
+
+            return state.logs.filter(item => {
+                if (dateVal && item.date !== dateVal) return false;
+                if (roleVal !== 'ALL' && item.role !== roleVal) return false;
+                if (searchVal) {
+                    const matchId = item.id.toLowerCase().includes(searchVal);
+                    const matchName = item.name.toLowerCase().includes(searchVal);
+                    if (!matchId && !matchName) return false;
+                }
+                return true;
+            });
+        }
+
+        function renderReportTable() {
+            const filtered = getFilteredLogs();
+            const tbody = document.getElementById('report-table-body');
+
+            const studentCount = filtered.filter(i => i.role === 'student').length;
+            const teacherCount = filtered.filter(i => i.role === 'teacher').length;
+
+            document.getElementById('rep-stat-total').textContent = filtered.length;
+            document.getElementById('rep-stat-student').textContent = studentCount;
+            document.getElementById('rep-stat-teacher').textContent = teacherCount;
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="py-10 text-center text-slate-400">ไม่พบข้อมูลที่ตรงกับเงื่อนไขการค้นหา</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map((item, idx) => `
+                <tr class="hover:bg-slate-50 transition">
+                    <td class="py-3 px-6 text-slate-500">${idx + 1}</td>
+                    <td class="py-3 px-4 font-mono text-slate-700">${item.date}</td>
+                    <td class="py-3 px-4 font-display font-semibold text-slate-800">${item.time}</td>
+                    <td class="py-3 px-4">
+                        ${item.role === 'student' 
+                            ? '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">นักศึกษา</span>'
+                            : '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800">ครู/บุคลากร</span>'
+                        }
+                    </td>
+                    <td class="py-3 px-4 font-mono font-semibold text-slate-800">${item.id}</td>
+                    <td class="py-3 px-4 font-medium text-slate-900">${item.name}</td>
+                    <td class="py-3 px-6 text-slate-600">${item.detail}</td>
+                </tr>
+            `).join('');
+        }
+
+        function exportToCSV() {
+            const filtered = getFilteredLogs();
+            if (filtered.length === 0) {
+                showToast('ไม่มีข้อมูลสำหรับส่งออก', 'error');
+                return;
+            }
+
+            const headers = ['ลำดับ', 'วันที่', 'เวลา', 'ประเภท', 'รหัสประจำตัว', 'ชื่อ-นามสกุล', 'รายละเอียด'];
+            const rows = filtered.map((item, idx) => [
+                idx + 1,
+                item.date,
+                item.time,
+                item.role === 'student' ? 'นักศึกษา' : 'ครู/บุคลากร',
+                `"${item.id}"`,
+                `"${item.name}"`,
+                `"${item.detail}"`
+            ]);
+
+            const csvContent = '﻿' + [headers.join(','), ...rows.map(r => r.join(','))].join('
+');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `scan_report_${getTodayISO()}.csv`;
+            link.click();
+            URL.revokeObjectURL(url);
+            showToast('ดาวน์โหลดไฟล์ CSV เรียบร้อยแล้ว', 'success');
+        }
+
+        // ==========================================
+        // 9. TOAST NOTIFICATION
+        // ==========================================
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const colors = {
+                success: 'bg-emerald-600 text-white',
+                error: 'bg-rose-600 text-white',
+                info: 'bg-slate-800 text-white'
+            };
+            const icons = {
+                success: 'fa-circle-check',
+                error: 'fa-circle-exclamation',
+                info: 'fa-circle-info'
+            };
+
+            toast.className = `${colors[type] || colors.info} px-4 py-3 rounded-xl shadow-lg text-sm font-display flex items-center space-x-2.5 pointer-events-auto transition-all duration-300`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info}"></i><span>${message}</span>`;
+            
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
